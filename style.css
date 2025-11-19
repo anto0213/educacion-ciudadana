@@ -1,0 +1,1137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(135deg, #e8f0fe 0%, #d4e4f7 100%);
+    color: #34495e;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 3rem;
+    background-image: linear-gradient(rgba(44, 62, 80, 0.85), rgba(52, 152, 219, 0.85)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Terremoto_de_Valdivia_de_1960.jpg/800px-Terremoto_de_Valdivia_de_1960.jpg');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(44, 62, 80, 0.3);
+}
+
+/* Menú de navegación */
+.menu-principal {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(44, 62, 80, 0.2));
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-radius: 50px;
+    margin: 2rem auto;
+    max-width: 800px;
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(52, 152, 219, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.menu-principal ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-principal a {
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    margin: 0.3rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.menu-principal a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: 0.6s;
+}
+
+.menu-principal a:hover {
+    background: rgba(52, 152, 219, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.menu-principal a:hover::before {
+    transform: translateX(100%);
+}
+
+.menu-principal a:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.4);
+}
+
+/* Mejora de navegación suave */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+/* Indicador de sección activa */
+section:target {
+    animation: highlight 1s ease-out;
+}
+
+@keyframes highlight {
+    0% {
+        background: linear-gradient(to right, rgba(52, 152, 219, 0.2), rgba(52, 152, 219, 0.1));
+    }
+    100% {
+        background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+    }
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.subtitulo {
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+section {
+    background: linear-gradient(to bottom, #ffffff, #f0f5fa);
+    border-radius: 15px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 30px rgba(52, 152, 219, 0.1);
+    border: 1px solid rgba(52, 152, 219, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    position: relative;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, #3498db, #2ecc71);
+    border-radius: 2px;
+}
+
+/* Estilos para el contenedor del video */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* Proporción 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin: 2rem 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 15px;
+}
+
+/* Estilos para las imágenes */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Datos principales */
+.datos-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.dato-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.dato-card ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.dato-card li {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background-color: white;
+    border-radius: 4px;
+}
+
+/* Cronología */
+.timeline {
+    display: grid;
+    gap: 2rem;
+}
+
+.evento {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #e74c3c;
+}
+
+.evento h3 {
+    color: #e74c3c;
+    margin-bottom: 1rem;
+}
+
+/* Consecuencias */
+.consecuencias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.consecuencia {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.consecuencia h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.consecuencia ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.consecuencia li {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background-color: white;
+    border-radius: 4px;
+}
+
+/* Reconstrucción */
+.reconstruccion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.reconstruccion-item {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #27ae60;
+}
+
+.reconstruccion-item h3 {
+    color: #27ae60;
+    margin: 1rem 0;
+}
+
+/* Aprendizajes */
+.aprendizajes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.aprendizaje-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #9b59b6;
+}
+
+.aprendizaje-card h3 {
+    color: #9b59b6;
+    margin: 1rem 0;
+}
+
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+}
+
+.nota {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    color: #bdc3c7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 2rem 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    section {
+        padding: 1.5rem;
+    }
+
+    .consecuencias, 
+    .reconstruccion-grid, 
+    .aprendizajes-container {
+        grid-template-columns: 1fr;
+    }
+
+    .evento img,
+    .consecuencia img,
+    .reconstruccion-item img,
+    .aprendizaje-card img {
+        width: 100%;
+    }
+}
+
+/* Aspectos Científicos */
+.ciencia-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.ciencia-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #e67e22;
+}
+
+.info-cientifica {
+    margin-top: 1rem;
+}
+
+.info-cientifica h4 {
+    color: #e67e22;
+    margin-bottom: 1rem;
+}
+
+.info-cientifica ul {
+    list-style: disc;
+    margin-left: 1.5rem;
+}
+
+/* Impacto Social */
+.social-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.social-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #8e44ad;
+}
+
+.social-card ul {
+    list-style: disc;
+    margin: 1rem 0 1rem 1.5rem;
+}
+
+/* Datos Económicos */
+.economia-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.economia-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #16a085;
+}
+
+.economia-card ul {
+    list-style: disc;
+    margin: 1rem 0 1rem 1.5rem;
+}
+
+/* Testimonios */
+.testimonios-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.testimonio-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #d35400;
+}
+
+blockquote {
+    font-style: italic;
+    margin: 1rem 0;
+    padding-left: 1rem;
+    border-left: 3px solid #d35400;
+}
+
+blockquote footer {
+    margin-top: 0.5rem;
+    color: #7f8c8d;
+}
+
+/* Referencias */
+.referencias-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.referencia-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #2c3e50;
+}
+
+.referencia-card ul {
+    list-style: disc;
+    margin: 1rem 0 1rem 1.5rem;
+}
+
+.autor {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.8), rgba(44, 62, 80, 0.8));
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin-top: 2rem;
+    display: inline-block;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);
+}
+
+.autor p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.autor .nombres {
+    font-size: 1.3rem;
+    color: #3498db;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.autor .estudiantes {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Estilos para los testimonios */
+.testimonio-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.testimonio-imagen {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.testimonio-imagen:hover {
+    transform: scale(1.05);
+}
+
+.testimonio-autor {
+    display: inline-block;
+    text-align: center;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 1rem;
+    font-style: normal;
+    background: linear-gradient(135deg, #d35400, #e67e22);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(211,84,0,0.18);
+    font-size: 1rem;
+    letter-spacing: 0.6px;
+}
+
+/* Nuevos estilos para la introducción */
+.introduccion {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.intro-texto {
+    line-height: 1.8;
+    color: #2c3e50;
+    text-align: justify;
+}
+
+.intro-texto p {
+    margin-bottom: 1rem;
+}
+
+/* Estilos mejorados para datos principales */
+.datos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.dato-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.dato-card.principal {
+    border-left: 6px solid #3498db;
+}
+
+.dato-card.secundario {
+    border-left: 6px solid #e74c3c;
+}
+
+.dato-card.preliminar {
+    border-left: 6px solid #f1c40f;
+}
+
+.dato-card h3 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid currentColor;
+}
+
+/* Estilos mejorados para la cronología */
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: #3498db;
+    border-radius: 2px;
+}
+
+.evento {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 3rem;
+}
+
+.evento::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #3498db;
+}
+
+.evento-contenido {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.evento-detalles {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.evento-detalles h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.evento-detalles ul {
+    list-style: none;
+    margin-left: 0;
+}
+
+.evento-detalles li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.evento-detalles li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #3498db;
+}
+
+/* Nuevas secciones */
+.ambiente-container,
+.tecnicos-container,
+.historia-container,
+.cultura-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.ambiente-card,
+.tecnico-card,
+.historia-card,
+.cultura-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #27ae60;
+}
+
+.datos-tecnicos h4,
+.efectos-globales h4,
+.contexto h4,
+.prevencion h4 {
+    color: #2c3e50;
+    margin: 1rem 0;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+}
+
+/* Glosario */
+.glosario-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.termino {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #34495e;
+}
+
+dl {
+    margin: 1rem 0;
+}
+
+dt {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 1rem;
+}
+
+dd {
+    margin-left: 1rem;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+/* Metodología */
+.metodologia-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.metodologia-card {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #8e44ad;
+}
+
+.metodologia-card ol,
+.metodologia-card ul {
+    margin: 1rem 0 1rem 1.5rem;
+}
+
+.metodologia-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* Autor en el footer */
+.autor-footer {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+    padding: 3rem;
+    text-align: center;
+    background: linear-gradient(135deg, #2980b9, #3498db);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(41, 128, 185, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.autor-footer p {
+    margin: 1rem 0;
+    color: #ffffff;
+    font-size: 1.3rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.estudiantes-footer {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 1.5rem 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+}
+
+.creditos {
+    font-size: 1.4rem;
+    color: #ecf0f1;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+/* Estilos adicionales para la sección de video */
+.video-seccion {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4f7 100%);
+}
+
+.video-descripcion {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    text-align: center;
+    color: #34495e;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.video-datos {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 10px;
+}
+
+.video-datos h3 {
+    color: #2980b9;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.video-datos ul {
+    list-style: none;
+    padding: 0;
+}
+
+.video-datos li {
+    margin: 1rem 0;
+    padding-left: 2rem;
+    position: relative;
+    color: #34495e;
+}
+
+.video-datos li::before {
+    content: '🌊';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Mejoras generales de color y estilo */
+.dato-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    transition: all 0.3s ease;
+}
+
+.dato-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.evento-detalles {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-left: 4px solid #3498db;
+}
+
+/* Estilos para las imágenes de afectación (Impacto y Consecuencias) */
+.afectacion-imagenes {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.imagen-afectacion {
+    background: linear-gradient(180deg, #ffffffcc, #f0f7ffcc);
+    padding: 1rem;
+    border-radius: 12px;
+    text-align: center;
+    width: 380px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.imagen-afectacion img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+
+.imagen-afectacion figcaption {
+    margin-top: 0.6rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.imagen-afectacion:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+
+/* Lightbox / modal para ver imagen ampliada */
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2200;
+    padding: 2rem;
+}
+
+.lightbox-overlay.visible {
+    display: flex;
+}
+
+.lightbox-content {
+    max-width: 1100px;
+    max-height: 90vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.lightbox-caption {
+    color: #ecf0f1;
+    font-weight: 600;
+    text-align: center;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    color: #ffffff;
+    font-size: 2.2rem;
+    cursor: pointer;
+    z-index: 2300;
+}
+
+@media (max-width: 768px) {
+    .imagen-afectacion {
+        width: 100%;
+    }
+    .imagen-afectacion img {
+        height: 200px;
+    }
+}
+
+.consecuencia {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+/* Efectos de hover mejorados */
+.menu-principal a,
+.dato-card,
+.evento-detalles,
+.consecuencia,
+.video-datos {
+    transition: all 0.3s ease;
+}
+
+.menu-principal a:hover {
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+/* Efectos interactivos mejorados */
+.evento,
+.consecuencia,
+.reconstruccion-item,
+.aprendizaje-card,
+.ciencia-card,
+.social-card,
+.economia-card,
+.testimonio-card,
+.referencia-card,
+.ambiente-card,
+.tecnico-card,
+.historia-card,
+.cultura-card,
+.termino,
+.metodologia-card {
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.evento:hover,
+.consecuencia:hover,
+.reconstruccion-item:hover,
+.aprendizaje-card:hover,
+.ciencia-card:hover,
+.social-card:hover,
+.economia-card:hover,
+.testimonio-card:hover,
+.referencia-card:hover,
+.ambiente-card:hover,
+.tecnico-card:hover,
+.historia-card:hover,
+.cultura-card:hover,
+.termino:hover,
+.metodologia-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    background: linear-gradient(135deg, #ffffff, #f0f4f7);
+}
+
+.evento:active,
+.consecuencia:active,
+.reconstruccion-item:active,
+.aprendizaje-card:active,
+.ciencia-card:active,
+.social-card:active,
+.economia-card:active,
+.testimonio-card:active,
+.referencia-card:active,
+.ambiente-card:active,
+.tecnico-card:active,
+.historia-card:active,
+.cultura-card:active,
+.termino:active,
+.metodologia-card:active {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+/* Efecto de brillo al pasar el mouse */
+.evento::after,
+.consecuencia::after,
+.reconstruccion-item::after,
+.aprendizaje-card::after,
+.ciencia-card::after,
+.social-card::after,
+.economia-card::after,
+.testimonio-card::after,
+.referencia-card::after,
+.ambiente-card::after,
+.tecnico-card::after,
+.historia-card::after,
+.cultura-card::after,
+.termino::after,
+.metodologia-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, 
+        transparent 0%,
+        rgba(255,255,255,0.4) 50%,
+        transparent 100%
+    );
+    transform: translateX(-100%);
+    transition: 0.6s;
+    pointer-events: none;
+}
+
+.evento:hover::after,
+.consecuencia:hover::after,
+.reconstruccion-item:hover::after,
+.aprendizaje-card:hover::after,
+.ciencia-card:hover::after,
+.social-card:hover::after,
+.economia-card:hover::after,
+.testimonio-card:hover::after,
+.referencia-card:hover::after,
+.ambiente-card:hover::after,
+.tecnico-card:hover::after,
+.historia-card:hover::after,
+.cultura-card:hover::after,
+.termino:hover::after,
+.metodologia-card:hover::after {
+    transform: translateX(100%);
+}
+
+/* Efecto de selección al hacer clic */
+::selection {
+    background: rgba(52, 152, 219, 0.3);
+    color: #2c3e50;
+}
+
+/* Navegación mejorada */
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    scroll-margin-top: 100px;
+}
+
+/* Indicador de sección activa */
+section:target {
+    animation: highlight 2s ease;
+}
+
+@keyframes highlight {
+    0% {
+        background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(52, 152, 219, 0.1));
+    }
+    100% {
+        background: linear-gradient(to bottom, #ffffff, #f0f5fa);
+    }
+}
+
+/* Mejora de menú responsive */
+@media (max-width: 768px) {
+    .menu-principal {
+        padding: 0.5rem;
+        margin: 1rem auto;
+    }
+
+    .menu-principal ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-principal a {
+        width: 90%;
+        text-align: center;
+        margin: 0.2rem 0;
+    }
+}
+
+/* Botón de volver arriba */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
